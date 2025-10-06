@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>運動習慣調查問卷</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 使用 Inter 字體 */
+        html { font-family: 'Inter', sans-serif; }
+        
+        /* 確保 body 填滿視窗並使用 Flexbox 置中 */
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8fafc; /* 淺藍灰色背景 */
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container bg-white p-6 md:p-10 rounded-xl shadow-2xl w-full max-w-2xl">
+        <header class="mb-8 border-b border-gray-200 pb-4">
+            <h1 class="text-3xl font-extrabold text-gray-800 text-center">運動習慣調查問卷</h1>
+            <p class="mt-2 text-sm text-gray-500 text-center">親愛的同學，請您根據您的實際情況填寫以下問卷。資料僅供研究參考。</p>
+        </header>
+
+        <form id="exercise-survey-form" action="#" method="post">
+            
+            <!-- 區塊一：運動頻率與強度 (單選題) -->
+            <section class="mb-8 p-4 bg-indigo-50/50 rounded-lg border border-indigo-100">
+                <h2 class="text-lg font-semibold mb-4 text-indigo-700">區塊一：運動頻率與強度</h2>
+
+                <!-- Q1 -->
+                <div class="mb-5">
+                    <p class="font-medium text-gray-700 mb-2">Q1. 您目前平均每週規律運動 (每次超過 30 分鐘，且會感到心跳加速或流汗) 的次數是？</p>
+                    <div class="space-y-2">
+                        <!-- 選項 A-E -->
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="radio" name="q1_frequency" value="0" class="form-radio text-indigo-600 h-4 w-4" required>
+                            <span class="ml-3">A. 0 次 (幾乎沒有運動習慣)</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="radio" name="q1_frequency" value="1" class="form-radio text-indigo-600 h-4 w-4">
+                            <span class="ml-3">B. 1 次</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="radio" name="q1_frequency" value="2" class="form-radio text-indigo-600 h-4 w-4">
+                            <span class="ml-3">C. 2 次</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="radio" name="q1_frequency" value="3" class="form-radio text-indigo-600 h-4 w-4">
+                            <span class="ml-3">D. 3 次</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="radio" name="q1_frequency" value="4+" class="form-radio text-indigo-600 h-4 w-4">
+                            <span class="ml-3">E. 4 次或以上</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="mb-5">
+                    <p class="font-medium text-gray-700 mb-2">Q2. 您每次運動平均持續多長時間？</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="radio" name="q2_duration" value="0-30" class="form-radio text-indigo-600 h-4 w-4" required>
+                            <span class="ml-3">A. 0 - 30 分鐘</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="radio" name="q2_duration" value="31-60" class="form-radio text-indigo-600 h-4 w-4">
+                            <span class="ml-3">B. 31 - 60 分鐘</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="radio" name="q2_duration" value="61-90" class="form-radio text-indigo-600 h-4 w-4">
+                            <span class="ml-3">C. 61 - 90 分鐘</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="radio" name="q2_duration" value="90+" class="form-radio text-indigo-600 h-4 w-4">
+                            <span class="ml-3">D. 90 分鐘以上</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 區塊二：運動類型與地點 (可複選題) -->
+            <section class="mb-8 p-4 bg-green-50/50 rounded-lg border border-green-100">
+                <h2 class="text-lg font-semibold mb-4 text-green-700">區塊二：運動類型與地點</h2>
+
+                <!-- Q3 -->
+                <div class="mb-5">
+                    <p class="font-medium text-gray-700 mb-2">Q3. 您最常從事/最喜歡的運動類型是？ <span class="text-sm font-normal text-gray-500">(請選出最多三項)</span></p>
+                    <div class="space-y-2">
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q3_type" value="cardio" class="form-checkbox text-green-600 h-4 w-4">
+                            <span class="ml-3">A. **有氧運動** (跑步、游泳、騎自行車、健走)</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q3_type" value="ball" class="form-checkbox text-green-600 h-4 w-4">
+                            <span class="ml-3">B. **球類運動** (籃球、羽球、桌球、網球、排球)</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q3_type" value="strength" class="form-checkbox text-green-600 h-4 w-4">
+                            <span class="ml-3">C. **肌力/重訓** (健身房器械、自由重量、徒手訓練)</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q3_type" value="stretch" class="form-checkbox text-green-600 h-4 w-4">
+                            <span class="ml-3">D. **伸展/身體控制** (瑜珈、皮拉提斯、太極拳、舞蹈)</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q3_type" value="outdoor" class="form-checkbox text-green-600 h-4 w-4">
+                            <span class="ml-3">E. **休閒/戶外活動** (登山、露營、滑板、單車環島)</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q3_type" value="esports" class="form-checkbox text-green-600 h-4 w-4">
+                            <span class="ml-3">F. **電子競技或體感遊戲** (E-sports, VR 運動)</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q3_type" value="other" class="form-checkbox text-green-600 h-4 w-4">
+                            <span class="ml-3">G. **其他**</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="mb-5">
+                    <p class="font-medium text-gray-700 mb-2">Q4. 您主要在哪裡進行運動？</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q4_location" value="school" class="form-checkbox text-green-600 h-4 w-4">
+                            <span class="ml-3">A. **校內**體育館/運動場/健身房</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q4_location" value="home_park" class="form-checkbox text-green-600 h-4 w-4">
+                            <span class="ml-3">B. **住家附近**的公園或步道</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q4_location" value="gym" class="form-checkbox text-green-600 h-4 w-4">
+                            <span class="ml-3">C. **校外收費**健身中心/運動館</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q4_location" value="home" class="form-checkbox text-green-600 h-4 w-4">
+                            <span class="ml-3">D. **家中/宿舍** (例如：看影片運動)</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q4_location" value="other" class="form-checkbox text-green-600 h-4 w-4">
+                            <span class="ml-3">E. **其他**</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 區塊三：運動動機與主要阻礙 (可複選題) -->
+            <section class="mb-8 p-4 bg-yellow-50/50 rounded-lg border border-yellow-100">
+                <h2 class="text-lg font-semibold mb-4 text-yellow-700">區塊三：運動動機與主要阻礙</h2>
+
+                <!-- Q5 -->
+                <div class="mb-5">
+                    <p class="font-medium text-gray-700 mb-2">Q5. 您運動的主要動機是什麼？</p>
+                    <div class="space-y-2">
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q5_motivation" value="health" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">A. 保持/增進**身體健康** (預防疾病、提升體能)</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q5_motivation" value="appearance" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">B. 減重、維持**理想體態或外貌**</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q5_motivation" value="stress" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">C. 紓解**壓力**、改善情緒</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q5_motivation" value="interest" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">D. 興趣、**享受運動的樂趣**</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q5_motivation" value="social" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">E. **社交**、與朋友一起活動</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q5_motivation" value="skill" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">F. 提升運動**表現或技能** (例如：打球更強)</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q5_motivation" value="course" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">G. 這是**必修的體育課** (非主動意願)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="mb-5">
+                    <p class="font-medium text-gray-700 mb-2">Q6. 哪些因素最常阻礙您養成規律的運動習慣？ <span class="text-sm font-normal text-gray-500">(請選出最常遇到的困擾)</span></p>
+                    <div class="space-y-2">
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q6_obstacle" value="time" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">A. **課業或工作繁忙**，沒有時間</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q6_obstacle" value="motivation" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">B. **缺乏動力**，容易偷懶</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q6_obstacle" value="companions" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">C. **找不到合適的運動同伴**</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q6_obstacle" value="facilities" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">D. 運動**場地或設施不佳** (例如：學校設備不足)</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q6_obstacle" value="cost" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">E. 運動**裝備或場地費用較高** (經濟考量)</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q6_obstacle" value="fatigue" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">F. 感到**身體疲勞或身體不適**</span>
+                        </label>
+                        <label class="flex items-center text-gray-600 hover:bg-gray-50 p-2 rounded-md transition duration-150">
+                            <input type="checkbox" name="q6_obstacle" value="weather" class="form-checkbox text-yellow-600 h-4 w-4">
+                            <span class="ml-3">G. **天氣因素** (太冷、太熱、下雨)</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 區塊四：建議與回饋 (開放題) -->
+            <section class="mb-8 p-4 bg-red-50/50 rounded-lg border border-red-100">
+                <h2 class="text-lg font-semibold mb-4 text-red-700">區塊四：建議與回饋</h2>
+
+                <!-- Q7 -->
+                <div class="mb-5">
+                    <p class="font-medium text-gray-700 mb-2">Q7. **開放題：** 如果班級或學校想要舉辦一場運動活動，您最希望是哪一種形式的活動？為什麼？</p>
+                    <textarea name="q7_suggestion" rows="4" placeholder="請在此處簡短描述或提供您的建議..." class="w-full border border-gray-300 rounded-lg p-3 focus:ring-red-500 focus:border-red-500 transition duration-150"></textarea>
+                </div>
+            </section>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition duration-300 shadow-md hover:shadow-lg">
+                提交問卷
+            </button>
+            
+        </form>
+        <p class="mt-4 text-xs text-gray-400 text-center">感謝您的填寫！</p>
+    </div>
+</body>
+</html>
